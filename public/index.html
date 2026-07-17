@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Focus Timer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      Focus
+    </div>
+    <div class="mode-toggle" id="mode-toggle">
+      <button class="mode-btn active" data-mode="focus" data-minutes="25">Focus 25</button>
+      <button class="mode-btn" data-mode="focus" data-minutes="50">Focus 50</button>
+      <button class="mode-btn" data-mode="break" data-minutes="5">Break 5</button>
+    </div>
+  </header>
+
+  <main class="timer-section">
+    <div class="ring-wrap">
+      <svg class="ring" viewBox="0 0 240 240">
+        <circle class="ring-track" cx="120" cy="120" r="108"></circle>
+        <circle class="ring-progress" id="ring-progress" cx="120" cy="120" r="108"></circle>
+      </svg>
+      <div class="ring-center">
+        <div class="time-display" id="time-display">25:00</div>
+        <div class="session-label" id="session-label">Ready to focus</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-ghost" id="reset-btn" title="Reset">↺</button>
+      <button class="btn btn-primary" id="start-btn">Start</button>
+    </div>
+
+    <input
+      type="text"
+      id="task-input"
+      class="task-input"
+      placeholder="What are you focusing on? (optional)"
+      maxlength="80"
+    >
+  </main>
+
+  <section class="stats-section">
+    <div class="stat-card">
+      <div class="stat-num" id="stat-today-count">0</div>
+      <div class="stat-label">Sessions Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-today-minutes">0<span class="stat-unit">m</span></div>
+      <div class="stat-label">Focused Today</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-streak">0<span class="stat-unit">d</span></div>
+      <div class="stat-label">Current Streak</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" id="stat-total">0</div>
+      <div class="stat-label">All Time Sessions</div>
+    </div>
+  </section>
+
+  <section class="history-section">
+    <h2>Recent Sessions</h2>
+    <div class="history-list" id="history-list">
+      <div class="history-empty">No sessions yet. Start your first focus block above.</div>
+    </div>
+  </section>
+
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
